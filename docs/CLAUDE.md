@@ -1,10 +1,10 @@
-# Documentation Standards - Agent Instructions
+# Documentation Standards — Agent Instructions
 
-> Use when creating, extending, or modifying product specifications, requirements, and technical documentation within this folder.
+> Use when creating, extending, or modifying documentation within this folder.
 
 ## Overview
 
-This folder follows an opinionated structure for product documentation. All capabilities are organized into **capability folders** with consistent internal structure. Agents MUST follow these patterns when working with documentation.
+This folder follows a standardized structure for product documentation. All capabilities are organized into **capability folders** with consistent internal structure. Agents MUST follow these patterns when working with documentation.
 
 ---
 
@@ -21,15 +21,22 @@ Every capability folder MUST contain:
 │
 ├── /requirements/                # Implementation phases
 │   ├── 0_<phase-name>/          # Phase 0 (foundational)
-│   │   ├── README.md            # Scope, user stories, acceptance criteria
-│   │   ├── TECHNICAL_SPECIFICATION.md  # Schemas, APIs, contracts
-│   │   └── API_REFERENCE.md     # Endpoint documentation (if applicable)
-│   │
+│   │   └── README.md            # Scope, user stories, acceptance criteria
 │   ├── 1_<phase-name>/          # Phase 1
+│   │   └── README.md
 │   └── ...
 │
 └── /reference/                   # Technical reference docs (optional)
-    └── *.md                      # Implementation details, guides
+    └── *.md
+```
+
+Cross-cutting folders:
+
+```
+/docs/
+├── /api/                         # API reference documentation
+├── /architecture/                # System-level architecture
+└── /_archive/                    # Historical/deprecated docs
 ```
 
 ---
@@ -40,16 +47,16 @@ Every capability folder MUST contain:
 2. **Check existing phases** — never duplicate content across phases
 3. **Follow numbering convention** — phases use `0_`, `1_`, `2_` prefixes
 4. **Update navigation** — add new content to parent README.md tables
+5. **Update root README.md** — ensure new capabilities appear in the navigation table
 
 ---
 
 ## Creating New Capability Folders
 
-When creating a new capability section:
-
 ### Step 1: Create folder structure
 ```bash
 mkdir -p docs/<capability>/requirements
+mkdir -p docs/<capability>/reference
 ```
 
 ### Step 2: Create required files
@@ -80,15 +87,12 @@ mkdir -p docs/<capability>/requirements
 # <Capability> Roadmap
 
 ## Phase Overview
-[Timeline diagram or table]
+[Timeline table with status]
 
 ## Phase 0: <Name>
 ### Goals
 ### Key Deliverables
 ### Success Criteria
-
-## Phase 1: <Name>
-...
 ```
 
 **VISION.md** — Must include:
@@ -118,11 +122,12 @@ mkdir -p docs/<capability>/requirements
 [Key architectural choices and rationale]
 ```
 
+### Step 3: Update root README.md
+Add the new capability to the Capabilities navigation table.
+
 ---
 
 ## Creating New Requirement Phases
-
-When adding a new phase to an existing capability:
 
 ### Step 1: Create phase folder
 ```bash
@@ -138,30 +143,13 @@ mkdir docs/<capability>/requirements/<N>_<phase-name>
 > **Status:** ⚪ Planned | 🔵 In Design | 🟡 In Progress | ✅ Complete
 
 ## Overview
-[What this phase delivers]
-
 ## User Stories
-- As a <role>, I want <goal> so that <benefit>
-
 ## Scope
-
 ### In Scope
-- [ ] Feature 1
-- [ ] Feature 2
-
 ### Out of Scope
-- Deferred item 1
-
 ## Acceptance Criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-
 ## Dependencies
-- Requires Phase <N-1> completion
-- External dependency X
-
 ## Technical Approach
-[High-level implementation strategy]
 ```
 
 ### Step 3: Update parent README.md
@@ -187,8 +175,8 @@ Use these consistently across all documentation:
 
 | Element | Convention | Example |
 |---------|------------|---------|
-| Capability folders | kebab-case | `client-sdk`, `frontend-admin` |
-| Phase folders | `<N>_snake_case` | `0_entity_api`, `1_enrichment_pipeline` |
+| Capability folders | kebab-case | `client-sdk`, `agent-orchestration` |
+| Phase folders | `<N>_snake_case` | `0_core_workflows`, `1_fleet_management` |
 | Document files | SCREAMING_SNAKE.md | `TECHNICAL_SPECIFICATION.md` |
 | Reference files | kebab-case.md | `caching-strategy.md` |
 
@@ -199,80 +187,38 @@ Use these consistently across all documentation:
 Use relative paths for internal links:
 ```markdown
 # Good
-See [Knowledge Graph](../knowledge/README.md)
-See [Phase 0 Spec](./requirements/0_core/TECHNICAL_SPECIFICATION.md)
+See [Agent Orchestration](./agent-orchestration/README.md)
+See [Phase 0 Spec](./requirements/0_core_workflows/README.md)
 
-# Bad - absolute paths break portability
-See [Knowledge Graph](/docs/knowledge/README.md)
+# Bad — absolute paths break portability
+See [Agent Orchestration](/docs/agent-orchestration/README.md)
 ```
-
----
-
-## Superpowers Integration
-
-This structure is compatible with [superpowers](https://github.com/obra/superpowers) workflows:
-
-### Plans Location
-Implementation plans go in: `docs/plans/YYYY-MM-DD-<feature-name>.md`
-
-### Skill Triggers
-- **Use writing-plans skill** when spec exists and you're ready to implement
-- **Use brainstorming skill** when requirements are unclear
-- **Use verification-before-completion skill** when marking phases complete
-
-### Task Granularity
-When planning documentation work, each task should be 2-5 minutes:
-- ✅ "Create README.md for Phase 2 with user stories"
-- ✅ "Add API_REFERENCE.md with endpoint table"
-- ❌ "Document entire capability" (too broad)
 
 ---
 
 ## Anti-Patterns to Avoid
 
-| ❌ Don't | ✅ Do Instead |
-|----------|---------------|
+| Don't | Do Instead |
+|-------|------------|
 | Create docs in root `/docs/` | Use capability subfolders |
 | Duplicate content across phases | Reference previous phases |
 | Skip README.md | Always create navigation README |
 | Use inconsistent status indicators | Use the standard symbols above |
 | Create orphan documents | Update parent README links |
 | Mix implementation details in specs | Separate to `/reference/` folder |
+| Link to archived files | Link to their successors |
 
 ---
 
 ## Existing Capability Folders
 
-| Folder | Purpose |
-|--------|---------|
-| `/personas/` | Identity resolution and persona assignment pipeline |
-| `/integrations/` | Data source integrations (Shopify, Distilled, etc.) |
-| `/campaign-insights/` | Campaign analytics, attribution, and ROI |
-| `/pipeline-performance/` | BigQuery optimization and cost reduction |
-| `/services/` | Backend microservices (knowledge extraction, model predictions) |
-| `/operations/` | Deployment, infrastructure, and operational runbooks |
-| `/research/` | Data science notebooks and experimentation |
-| `/dbt/` | SQL transformation layer (planned) |
-| `/api/` | API reference documentation |
-| `/architecture/` | System-level architecture docs |
-| `/_archive/` | Historical/deprecated docs |
-
----
-
-## Quick Commands
-
-```bash
-# Create new capability
-mkdir -p docs/<name>/requirements && \
-touch docs/<name>/{README,ROADMAP,VISION,ARCHITECTURE}.md
-
-# Create new phase
-mkdir docs/<capability>/requirements/<N>_<name> && \
-touch docs/<capability>/requirements/<N>_<name>/README.md
-
-# Find all incomplete phases
-grep -r "🔵\|🟡\|⚪" docs/*/README.md
-```
+| Folder | Purpose | Status |
+|--------|---------|--------|
+| `/agent-orchestration/` | Agent lifecycle, spawning, plan review, fleet management | ✅ Complete |
+| `/integrations/` | External system integrations (Sentry, GitHub, Linear) | ✅ Complete |
+| `/api/` | API reference documentation | ✅ Complete |
+| `/architecture/` | System-level architecture | ✅ Complete |
+| `/_archive/` | Historical/deprecated docs | Reference only |
 
 ---
 
@@ -283,6 +229,28 @@ Before committing documentation changes, verify:
 - [ ] New capability has all 4 required files (README, ROADMAP, VISION, ARCHITECTURE)
 - [ ] New phases have README.md with status, scope, and acceptance criteria
 - [ ] Parent README.md updated with links to new content
+- [ ] Root README.md updated with navigation to new capabilities
 - [ ] Status indicators are consistent
 - [ ] Cross-references use relative paths
 - [ ] No orphan documents without navigation links
+- [ ] Archived files not linked from active documentation
+
+---
+
+## Quick Commands
+
+```bash
+# Create new capability
+mkdir -p docs/<name>/requirements docs/<name>/reference && \
+touch docs/<name>/{README,ROADMAP,VISION,ARCHITECTURE}.md
+
+# Create new phase
+mkdir docs/<capability>/requirements/<N>_<name> && \
+touch docs/<capability>/requirements/<N>_<name>/README.md
+
+# Find all incomplete phases
+grep -r "🔵\|🟡\|⚪" docs/*/README.md
+
+# Validate structure
+find docs -name "*.md" -not -path "docs/_archive/*" | sort
+```

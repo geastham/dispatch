@@ -1,85 +1,101 @@
 # Dispatch Documentation
 
-This folder contains documentation for Dispatch - an autonomous agent orchestration platform designed for AI agent workflows.
+> Autonomous agent orchestration platform. Next.js + PostgreSQL + pgvector + GitHub Actions + Claude.
 
-## Table of Contents
+## Capabilities
 
-### Getting Started
+| Capability | Description | Status |
+|-----------|-------------|--------|
+| [Agent Orchestration](./agent-orchestration/README.md) | Autonomous Claude Code agents — lifecycle, spawning, plan review, fleet management | ✅ Complete |
+| [Integrations](./integrations/README.md) | External system integrations — Sentry, GitHub, Linear | ✅ Complete |
 
-- [Agent Orchestration Guide](./agent-orchestration.md) - How to manage autonomous Claude Code agents (start here)
+## Cross-Cutting
 
-### Integrations
+| Section | Description |
+|---------|-------------|
+| [API Reference](./api/README.md) | REST API endpoints, authentication, MCP server |
+| [Architecture](./architecture/README.md) | System design, database, technology stack |
+| [Archive](./_archive/README.md) | Historical/deprecated documentation |
 
-- [Sentry Integration](./sentry-integration.md) - Automatic issue creation from production errors
-- [External Issue Linking](./external-issue-linking.md) - Connecting Dispatch with external tracking systems
+## Documentation Structure
 
-### Architecture
+```
+/docs/
+├── README.md                          # This file — root navigation
+├── CLAUDE.md                          # Agent instructions for maintaining docs
+│
+├── /agent-orchestration/              # Agent lifecycle and fleet management
+│   ├── README.md                      # Overview and status table
+│   ├── ROADMAP.md                     # Phased timeline
+│   ├── VISION.md                      # Long-term strategy
+│   ├── ARCHITECTURE.md                # Technical design
+│   └── /requirements/
+│       ├── 0_core_workflows/          # Agent spawning, plans, monitoring
+│       └── 1_fleet_management/        # Budgets, concurrency, fleet panel
+│
+├── /integrations/                     # External system integrations
+│   ├── README.md                      # Overview and status table
+│   ├── ROADMAP.md                     # Phased timeline
+│   ├── VISION.md                      # Long-term strategy
+│   ├── ARCHITECTURE.md                # Technical design
+│   └── /requirements/
+│       ├── 0_sentry_integration/      # Sentry webhook setup and behavior
+│       └── 1_external_issue_linking/  # Generic linking API
+│
+├── /api/                              # API reference
+│   └── README.md                      # Endpoints, auth, MCP
+│
+├── /architecture/                     # System architecture
+│   └── README.md                      # Tech stack, database, patterns
+│
+├── /_archive/                         # Historical docs
+│   ├── README.md                      # Archive index
+│   ├── agent-orchestration.md         # (superseded)
+│   ├── sentry-integration.md         # (superseded)
+│   └── external-issue-linking.md      # (superseded)
+│
+└── /screenshots/                      # UI screenshots
+    ├── board.png
+    ├── github-action.png
+    ├── terminal-chat.png
+    └── terminal.png
+```
 
-- Database: PostgreSQL with pgvector extension
-- Framework: Next.js 14 (App Router)
-- Real-time: Server-Sent Events (SSE) for board updates
+## Quick Start
 
-### Key Features
+1. **New to Dispatch?** Start with [Agent Orchestration](./agent-orchestration/README.md) to understand how agents work
+2. **Setting up integrations?** See [Integrations](./integrations/README.md) for Sentry and external linking
+3. **API reference?** Check [API Reference](./api/README.md) for endpoints and authentication
+4. **System design?** Read [Architecture](./architecture/README.md) for the technical overview
 
-1. **Issue Tracking** - Create, update, and manage issues with priority levels (P1-P4)
-2. **Agent Assignment** - Assign issues to AI agents for automated investigation
-3. **Semantic Search** - Find similar issues using vector embeddings
-4. **External Integrations** - Sentry, GitHub webhooks for automatic issue creation
-5. **Real-time Board** - SSE-powered kanban board updates
+## Status Indicators
 
-## Quick Links
-
-| Topic                 | Document                                                               |
-| --------------------- | ---------------------------------------------------------------------- |
-| Sentry webhook setup  | [sentry-integration.md](./sentry-integration.md#setup)                 |
-| Deduplication logic   | [external-issue-linking.md](./external-issue-linking.md#usage-pattern) |
-| Environment variables | [../.env.example](../.env.example)                                     |
+| Symbol | Meaning |
+|--------|---------|
+| ⚪ | Planned — not yet started |
+| 🔵 | In Design — spec work in progress |
+| 🟡 | In Progress — implementation underway |
+| ✅ | Complete — shipped and verified |
+| 🔴 | Blocked — waiting on dependency |
 
 ## Environment Setup
 
 See [.env.example](../.env.example) for required environment variables:
 
-- `PG_DATABASE_URL` - PostgreSQL connection string
-- `OPENAI_API_KEY` - For generating embeddings
-- `DISPATCH_PASSWORD` - Web UI authentication
-- `SENTRY_CLIENT_SECRET` - Sentry webhook verification
-
-## API Endpoints
-
-### Core APIs
-
-| Endpoint            | Method             | Description               |
-| ------------------- | ------------------ | ------------------------- |
-| `/api/issues`       | GET, POST          | List and create issues    |
-| `/api/issues/[id]`  | GET, PATCH, DELETE | Single issue operations   |
-| `/api/search`       | GET                | Semantic search           |
-| `/api/board/stream` | GET                | SSE for real-time updates |
-
-### Integration Webhooks
-
-| Endpoint              | Method | Description                   |
-| --------------------- | ------ | ----------------------------- |
-| `/api/sentry/webhook` | POST   | Receive Sentry error webhooks |
-| `/api/github/webhook` | POST   | Receive GitHub PR webhooks    |
-| `/api/mcp/webhook`    | POST   | Receive MCP agent events      |
-
-## Database Tables
-
-| Table                  | Purpose                                    |
-| ---------------------- | ------------------------------------------ |
-| `dispatch_workspace`      | Multi-tenant workspace configuration       |
-| `dispatch_issue`          | Core issue data                            |
-| `dispatch_status`         | Workflow statuses (columns)                |
-| `dispatch_label`          | Issue labels/tags                          |
-| `dispatch_agent`          | AI agents that can be assigned             |
-| `dispatch_external_issue` | Links to external systems (Sentry, GitHub) |
-| `dispatch_agent_activity` | Agent investigation logs                   |
+- `PG_DATABASE_URL` — PostgreSQL connection string
+- `ANTHROPIC_API_KEY` — For orchestrator and agents
+- `DISPATCH_PASSWORD` — Web UI authentication
+- `DISPATCH_API_KEY` — API authentication
+- `GITHUB_REPO` — Target repository (owner/repo)
+- `GITHUB_TOKEN` — For dispatching agent workflows
+- `SENTRY_CLIENT_SECRET` — Sentry webhook verification
 
 ## Contributing
 
-When adding new features:
+When adding new documentation:
 
-1. Add documentation in this folder
-2. Update this README with new links
-3. Include examples and troubleshooting sections
-4. Document any new environment variables in `.env.example`
+1. Read [CLAUDE.md](./CLAUDE.md) for documentation standards
+2. Follow the capability folder structure (README, ROADMAP, VISION, ARCHITECTURE)
+3. Use phase folders under `/requirements/` with `0_`, `1_`, `2_` prefixes
+4. Update this README with navigation links
+5. Use consistent status indicators
